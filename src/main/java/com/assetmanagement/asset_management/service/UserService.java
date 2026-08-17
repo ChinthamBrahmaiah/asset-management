@@ -6,6 +6,7 @@ import com.assetmanagement.asset_management.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -29,4 +30,15 @@ public class UserService {
                 ))
                 .toList();
     }
+
+    public Optional<UserResponseDTO> getUserById(Long id) {
+
+    return userRepository.findById(id)
+            .map(user -> new UserResponseDTO(
+                    user.getId(),
+                    user.getUsername(),
+                    user.getRole(),
+                    user.getEnabled()
+            ));
+}
 }
